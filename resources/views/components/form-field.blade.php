@@ -5,6 +5,7 @@
     'autocomplete' => 'off',
     'maxlength' => null,
     'toggle' => false,
+    'value' => null,
 ])
 
 <div class="mb-3">
@@ -22,7 +23,7 @@
     @else
         <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" class="form-control"
                autocomplete="{{ $autocomplete }}" aria-describedby="{{ $name }}-error"
-               @if ($type !== 'password') value="{{ old($name) }}" @endif
+               @if ($type !== 'password') value="{{ old($name, $value) }}" @endif
                @if ($maxlength) maxlength="{{ $maxlength }}" @endif required>
         <div id="{{ $name }}-error" class="invalid-feedback"></div>
     @endif

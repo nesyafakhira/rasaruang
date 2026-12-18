@@ -4,7 +4,7 @@ import { isOrderable } from '../utils/menu';
 
 const byId = new Map(menus.map(m => [m.id, m]));
 
-// Gabungkan isi keranjang dengan data menu. Di Phase 6, hitungan resmi ada di server.
+// Gabungkan isi keranjang dengan data menu. Di backend, hitungan resmi ada di server.
 export function getCartSummary() {
     const lines = getCart().flatMap(({ id, qty }) => {
         const menu = byId.get(id);
