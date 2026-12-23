@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Cashier;
@@ -91,4 +92,10 @@ Route::prefix('manager')->name('manager.')->middleware(['auth', 'role:manager'])
     Route::get('/', Manager\DashboardController::class)->name('dashboard');
     Route::resource('menus', Manager\MenuController::class)->except('show')->whereNumber('menu');
     Route::resource('tables', Manager\TableController::class)->only(['index', 'store', 'update', 'destroy'])->whereNumber('table');
+});
+
+// ===== Admin =====
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:administrator'])->group(function () {
+    Route::get('/', Admin\DashboardController::class)->name('dashboard');
+    Route::resource('users', Admin\UserController::class)->except('show')->whereNumber('user');
 });
