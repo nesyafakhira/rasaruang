@@ -12,8 +12,11 @@
                     <p class="text-secondary mb-4">Masuk untuk melanjutkan pemesanan.</p>
 
                     <div id="form-status" class="alert alert-info d-none" role="status"></div>
+                    @if ($errors->any())
+                        <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+                    @endif
 
-                    <form id="auth-form" data-mode="login" data-demo method="POST" action="{{ url('/login') }}" novalidate>
+                    <form id="auth-form" data-mode="login" method="POST" action="{{ url('/login') }}" novalidate>
                         @csrf
                         <x-form-field name="email" label="Email" type="email" autocomplete="email" maxlength="150" />
                         <x-form-field name="password" label="Password" type="password"

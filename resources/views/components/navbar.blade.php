@@ -18,7 +18,14 @@
                     Keranjang
                     <span id="cart-badge" class="rr-cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary d-none">0</span>
                 </a>
-                <a class="btn btn-primary" href="{{ url('/login') }}">Masuk</a>
+                @auth
+                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-primary">Keluar</button>
+                    </form>
+                @else
+                    <a class="btn btn-primary" href="{{ url('/login') }}">Masuk</a>
+                @endauth
             </div>
         </div>
     </div>

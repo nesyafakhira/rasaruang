@@ -12,8 +12,11 @@
                     <p class="text-secondary mb-4">Buat akun customer untuk mulai memesan.</p>
 
                     <div id="form-status" class="alert alert-info d-none" role="status"></div>
+                    @if ($errors->any())
+                        <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+                    @endif
 
-                    <form id="auth-form" data-mode="register" data-demo method="POST" action="{{ url('/register') }}" novalidate>
+                    <form id="auth-form" data-mode="register" method="POST" action="{{ url('/register') }}" novalidate>
                         @csrf
                         <x-form-field name="name" label="Nama lengkap" autocomplete="name" maxlength="100" />
                         <x-form-field name="email" label="Email" type="email" autocomplete="email" maxlength="150" />
