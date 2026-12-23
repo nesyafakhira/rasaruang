@@ -5,7 +5,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Cashier;
 use App\Http\Controllers\Customer;
 use App\Http\Controllers\Kitchen\KitchenController;
+use App\Http\Controllers\Manager;
 use App\Http\Controllers\RasaMatchController;
+use App\Http\Controllers\Staff;
 use Illuminate\Support\Facades\Route;
 
 // ===== Publik =====
@@ -64,4 +66,29 @@ Route::prefix('kitchen')->name('kitchen.')->middleware(['auth', 'role:kitchen_st
     Route::get('/history', [KitchenController::class, 'history'])->name('history');
     Route::post('/orders/{id}/start', [KitchenController::class, 'start'])->whereNumber('id')->name('orders.start');
     Route::post('/orders/{id}/finish', [KitchenController::class, 'finish'])->whereNumber('id')->name('orders.finish');
+});
+
+// ===== Area bersama Admin & Manager (kategori, monitoring pesanan, laporan) =====
+foreach (['admin' => 'administrator', 'manager' => 'manager'] as $area => $role) {
+    Route::prefix($area)->name("{$area}.")->middleware(['auth', "role:{$role}"])->group(function () use ($area) {
+        Route::get('/categories', [Staff\CategoryController::class, 'index'])->name('categories.index');
+        Route::post('/categories', [Staff\CategoryController::class, 'store'])->name('categories.store');
+        Route::put('/categories/{category}', [Staff\CategoryController::class, 'update'])->whereNumber('category')->name('categories.update');
+        Route::delete('/categories/{category}', [Staff\CategoryController::class, 'destroy'])->whereNumber('category')->name('categories.destroy');
+
+        Route::get('/orders', [Staff\OrderMonitorController::class, 'index'])->name('orders.index');
+        Route::get('/orders/{id}', [Staff\OrderMonitorController::class, 'show'])->whereNumber('id')->name('orders.show');
+        Route::get('/reports', Staff\ReportController::class)->name('reports');
+
+        if ($area === 'manager') {
+            Route::post('/orders/{id}/cancel', [Staff\OrderMonitorController::class, 'cancel'])->whereNumber('id')->name('orders.cancel');
+        }
+    });
+}
+
+// ===== Manager =====
+Route::prefix('manager')->name('manager.')->middleware(['auth', 'role:manager'])->group(function () {
+    Route::get('/', Manager\DashboardController::class)->name('dashboard');
+    Route::resource('menus', Manager\MenuController::class)->except('show')->whereNumber('menu');
+    Route::resource('tables', Manager\TableController::class)->only(['index', 'store', 'update', 'destroy'])->whereNumber('table');
 });
