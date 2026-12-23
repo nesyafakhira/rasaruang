@@ -14,6 +14,7 @@ php artisan db:seed         # akun demo hanya dibuat jika SEED_PASSWORD terisi
 npm run dev                 # terminal 1
 php artisan serve           # terminal 2 -> http://127.0.0.1:8000
 php artisan test
+npm run test:e2e             # e2e browser test (butuh DB ter-seed, Chromium diunduh otomatis saat pertama)
 ```
 
 Akun demo (password = `SEED_PASSWORD`): admin@ / manager@ / kasir@ / dapur@ / customer@ `rasaruang.test`.
