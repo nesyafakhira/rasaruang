@@ -1,4 +1,4 @@
-// Penyimpanan sementara di localStorage. Di Phase 6 diganti query Eloquent / endpoint JSON.
+// Penyimpanan sementara di localStorage. Di backend diganti query Eloquent / endpoint JSON.
 const KEY = 'rr_orders_v1';
 
 const isOrder = (o) =>

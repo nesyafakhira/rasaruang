@@ -11,6 +11,7 @@
         <a href="{{ route('menu.index') }}" class="btn btn-primary">Lihat Menu</a>
     </div>
 
+    {{-- Hapus atribut data-demo saat backend terhubung (form terkirim ke server) --}}
     <form id="checkout-form" class="row g-4 d-none" data-demo method="POST" action="{{ url('/checkout') }}" novalidate>
         @csrf
 

@@ -1,3 +1,8 @@
+// ============================================================
+// RasaRuang Design System
+// Hanya modul Bootstrap yang dipakai di-import -> CSS lebih kecil
+// ============================================================
+
 // 1. Design tokens (override variabel Bootstrap SEBELUM import)
 $primary:   #B4442B;
 $secondary: #6B5B4E;
@@ -37,8 +42,12 @@ $enable-shadows: true;
 @import 'bootstrap/scss/card';
 @import 'bootstrap/scss/badge';
 @import 'bootstrap/scss/breadcrumb';
+//@import 'bootstrap/scss/forms/input-group';
 @import 'bootstrap/scss/alert';
-@import 'bootstrap/scss/forms/input-group';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/modal';
+@import 'bootstrap/scss/offcanvas';
+@import 'bootstrap/scss/tables';
 @import 'bootstrap/scss/helpers';
 @import 'bootstrap/scss/utilities/api';
 
@@ -73,8 +82,10 @@ $enable-shadows: true;
 
 .rr-section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
+// Pemilih jumlah (detail menu, cart)
 .rr-qty { width: 9rem; }
 
+// Cart / checkout
 .rr-cart-img {
     width: 5rem;
     height: 5rem;
@@ -85,6 +96,91 @@ $enable-shadows: true;
 
 @include media-breakpoint-up(lg) {
     .rr-sticky-summary { position: sticky; top: 5.5rem; }
+}
+
+// Timeline status pesanan
+.rr-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        position: relative;
+        padding: 0 0 1.5rem 2.25rem;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: .55rem;
+            top: 1.25rem;
+            bottom: -.25rem;
+            width: 2px;
+            background: $border-color;
+        }
+        &:last-child { padding-bottom: 0; &::before { display: none; } }
+    }
+
+    .rr-dot {
+        position: absolute;
+        left: 0;
+        top: .2rem;
+        width: 1.15rem;
+        height: 1.15rem;
+        border-radius: 50%;
+        border: 2px solid $border-color;
+        background: #fff;
+    }
+
+    .is-done { &::before { background: $success; } .rr-dot { background: $success; border-color: $success; } }
+    .is-current .rr-dot { background: $primary; border-color: $primary; box-shadow: 0 0 0 .25rem rgba($primary, .2); }
+    .is-upcoming { color: $secondary; }
+}
+
+// Dashboard shell
+.rr-sidebar {
+    --bs-offcanvas-width: 16rem;
+    background-color: $dark !important; // menimpa transparan bawaan offcanvas-lg
+    color: #fff;
+
+    .nav-link {
+        color: rgba(#fff, .75);
+        &:hover { color: #fff; background: rgba(#fff, .08); }
+        &.active { color: #fff; background: $primary; }
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .rr-dash { display: flex; min-height: 100vh; }
+    .rr-sidebar { flex: 0 0 16rem; }
+    .rr-dash-main { flex: 1; min-width: 0; }
+}
+
+// Grafik batang sederhana (tanpa library)
+.rr-bars {
+    display: flex;
+    gap: .75rem;
+    height: 12rem;
+}
+.rr-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+.rr-bar-track {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-bottom: 1px solid $border-color;
+}
+.rr-bar {
+    width: 100%;
+    max-width: 2.5rem;
+    background: $primary;
+    border-radius: .5rem .5rem 0 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

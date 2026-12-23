@@ -10,6 +10,8 @@
                 <li class="nav-item"><a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="{{ url('/') }}">Home</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->is('menu*') ? 'active' : '' }}" href="{{ url('/menu') }}">Menu</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->is('rasamatch') ? 'active' : '' }}" href="{{ url('/rasamatch') }}">RasaMatch</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->is('orders*') ? 'active' : '' }}" href="{{ url('/orders') }}">Pesanan</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->is('profile') ? 'active' : '' }}" href="{{ url('/profile') }}">Profil</a></li>
             </ul>
             <div class="d-flex align-items-center gap-2">
                 <a class="btn btn-outline-dark position-relative" href="{{ url('/cart') }}" aria-label="Keranjang">
