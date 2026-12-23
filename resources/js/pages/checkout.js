@@ -1,8 +1,7 @@
 import { tables } from '../data/tables';
-import { clearCart } from '../modules/cart';
+import { getCart } from '../modules/cart';
 import { rules, setFieldError, validateField } from '../modules/validation';
 import { getCartSummary } from '../services/cartSummary';
-import { createDemoOrder } from '../services/orderDemo';
 import { rupiah } from '../utils/menu';
 
 const ORDER_TYPES = ['dine_in', 'takeaway'];
@@ -40,7 +39,6 @@ export default function init() {
     const cashAtTable = $('#payment-cash_at_table');
     const cashOnCounter = $('#payment-cash_on_counter');
     const payHint = $('#pay-hint');
-    const demo = form.hasAttribute('data-demo');
 
     // Keranjang kosong -> arahkan kembali
     const initial = getCartSummary();
@@ -117,14 +115,8 @@ export default function init() {
             e.preventDefault();
             return;
         }
-        if (!demo) {
-            submitBtn.disabled = true; // mode backend: cegah klik ganda, form terkirim ke server
-            return;
-        }
-
-        e.preventDefault();
-        const order = createDemoOrder(data);
-        clearCart();
-        window.location.assign(`/order/success/${order.id}`);
+        // Server menghitung ulang harga & stok; klien hanya mengirim id + qty.
+        form.elements.items.value = JSON.stringify(getCart().map(({ id, qty }) => ({ id, qty })));
+        submitBtn.disabled = true; // cegah klik ganda
     });
 }

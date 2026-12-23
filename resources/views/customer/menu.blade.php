@@ -15,7 +15,7 @@
             <label for="category" class="visually-hidden">Kategori</label>
             <select id="category" name="category" class="form-select">
                 <option value="">Semua kategori</option>
-                <option>Main Course</option><option>Beverage</option><option>Dessert</option><option>Snack</option>
+                @foreach ($rrCategories ?? [] as $cn)<option>{{ $cn }}</option>@endforeach
             </select>
         </div>
         <div class="col-6 col-md-3">

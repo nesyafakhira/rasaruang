@@ -21,8 +21,6 @@ export default function init() {
     const schema = schemas[form.dataset.mode];
     if (!schema) return;
 
-    const status = document.getElementById('form-status');
-    const demo = form.hasAttribute('data-demo');
 
     initPasswordToggles(form);
     liveValidate(form, schema);
@@ -40,12 +38,6 @@ export default function init() {
             e.preventDefault();
             return;
         }
-        if (demo) {
-            e.preventDefault();
-            status.textContent = 'Mode demo: data valid, tetapi belum dikirim karena backend belum terhubung.';
-            status.classList.remove('d-none');
-        } else {
-            form.querySelector('[type="submit"]').disabled = true;
-        }
+        form.querySelector('[type="submit"]').disabled = true; // cegah klik ganda; validasi resmi di server
     });
 }
