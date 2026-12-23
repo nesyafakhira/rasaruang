@@ -33,8 +33,7 @@
                 <x-dashboard.sidebar :items="$nav['items']" />
 
                 <div class="mt-auto pt-4">
-                    <p id="demo-note" class="small text-warning d-none" role="status">Mode demo: logout aktif setelah backend terhubung.</p>
-                    <form method="POST" action="{{ url('/logout') }}" data-demo>
+                    <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="btn btn-outline-light btn-sm w-100">Keluar</button>
                     </form>
@@ -51,6 +50,7 @@
             </header>
 
             <main id="main" class="p-3 p-lg-4">
+                @include('partials.flash')
                 @yield('content')
             </main>
         </div>

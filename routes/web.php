@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Cashier;
 use App\Http\Controllers\Customer;
+use App\Http\Controllers\Kitchen\KitchenController;
 use App\Http\Controllers\RasaMatchController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,4 +39,29 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/profile', [Customer\ProfileController::class, 'show'])->name('profile');
     Route::patch('/profile', [Customer\ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [Customer\ProfileController::class, 'password'])->middleware('throttle:6,1')->name('profile.password');
+});
+
+// ===== Kasir =====
+Route::prefix('cashier')->name('cashier.')->middleware(['auth', 'role:cashier'])->group(function () {
+    Route::get('/', [Cashier\CashierController::class, 'dashboard'])->name('dashboard');
+    Route::get('/orders', [Cashier\CashierController::class, 'incoming'])->name('orders');
+    Route::get('/orders/{id}', [Cashier\CashierController::class, 'show'])->whereNumber('id')->name('orders.show');
+    Route::get('/ready-orders', [Cashier\CashierController::class, 'ready'])->name('ready');
+    Route::get('/payments', [Cashier\CashierController::class, 'payments'])->name('payments');
+    Route::get('/transactions', [Cashier\CashierController::class, 'transactions'])->name('transactions');
+
+    Route::post('/orders/{id}/confirm', [Cashier\OrderActionController::class, 'confirm'])->whereNumber('id')->name('orders.confirm');
+    Route::post('/orders/{id}/cancel', [Cashier\OrderActionController::class, 'cancel'])->whereNumber('id')->name('orders.cancel');
+    Route::post('/orders/{id}/pay', [Cashier\OrderActionController::class, 'pay'])->whereNumber('id')->name('orders.pay');
+    Route::post('/orders/{id}/complete', [Cashier\OrderActionController::class, 'complete'])->whereNumber('id')->name('orders.complete');
+});
+
+// ===== Kitchen =====
+Route::prefix('kitchen')->name('kitchen.')->middleware(['auth', 'role:kitchen_staff'])->group(function () {
+    Route::get('/', [KitchenController::class, 'dashboard'])->name('dashboard');
+    Route::get('/orders', [KitchenController::class, 'orders'])->name('orders');
+    Route::get('/orders/{id}', [KitchenController::class, 'show'])->whereNumber('id')->name('orders.show');
+    Route::get('/history', [KitchenController::class, 'history'])->name('history');
+    Route::post('/orders/{id}/start', [KitchenController::class, 'start'])->whereNumber('id')->name('orders.start');
+    Route::post('/orders/{id}/finish', [KitchenController::class, 'finish'])->whereNumber('id')->name('orders.finish');
 });
