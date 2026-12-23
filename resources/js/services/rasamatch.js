@@ -1,31 +1,21 @@
-import { menus } from '../data/menus';
-import { isOrderable } from '../utils/menu';
+const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
 /**
- * Aturan RasaMatch (harus identik dengan RecommendationService di Laravel nanti):
- * - menu tersedia, harga <= budget, kategori & pedas sesuai (jika dipilih)
- * - urut harga tertinggi dulu
- * - jika kosong, hitung budget minimal sebagai saran alternatif
+ * RasaMatch: aturan dihitung di server (App\Services\RecommendationService).
+ * Mengembalikan { matches: Menu[], suggestedBudget: number|null }.
  */
-export function recommend({ budget, category, spice }) {
-    const candidates = menus.filter(m =>
-        isOrderable(m) &&
-        (!category || m.category === category) &&
-        (!spice || m.spice_level === spice)
-    );
+export async function fetchRecommendations({ budget, category, spice }) {
+    const res = await fetch('/rasamatch/search', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'X-CSRF-TOKEN': csrf(),
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: JSON.stringify({ budget, category: category || null, spice: spice || null }),
+    });
 
-    const matches = candidates
-        .filter(m => m.price <= budget)
-        .sort((a, b) => b.price - a.price);
-
-    const suggestedBudget = matches.length || !candidates.length
-        ? null
-        : Math.min(...candidates.map(m => m.price));
-
-    return { matches, suggestedBudget };
-}
-
-// Fase backend: ganti isi fungsi ini dengan fetch() ke endpoint JSON Laravel
-export async function fetchRecommendations(criteria) {
-    return recommend(criteria);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
 }
