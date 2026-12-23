@@ -5,15 +5,19 @@
 @section('content')
 <div class="container rr-section" data-page="checkout">
     <h1 class="h2 mb-4">Checkout</h1>
+    @include('partials.flash')
+    @if ($errors->any() && ! $errors->has('order'))
+        <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+    @endif
 
     <div id="co-empty" class="text-center py-5 d-none">
         <p class="text-secondary">Tidak ada item untuk di-checkout.</p>
         <a href="{{ route('menu.index') }}" class="btn btn-primary">Lihat Menu</a>
     </div>
 
-    {{-- Hapus atribut data-demo saat backend terhubung (form terkirim ke server) --}}
-    <form id="checkout-form" class="row g-4 d-none" data-demo method="POST" action="{{ url('/checkout') }}" novalidate>
+    <form id="checkout-form" class="row g-4 d-none" method="POST" action="{{ route('checkout.store') }}" novalidate>
         @csrf
+        <input type="hidden" name="items" id="items" value="">
 
         <div class="col-lg-7">
             <fieldset class="mb-4">
